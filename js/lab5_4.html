@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Група ПП-25 _ Ваше Прізвище Ім'я _ Завдання 5.4</title>
+</head>
+<body>
+<h1>Завдання 5.4 - Шифрування тексту</h1>
+<script>
+  "use strict";
+
+  // Вихідний текст
+  let text = "Завітайте до нашого магазину ChocoFox! Не пошкодуєте!";
+
+  document.write("<h3>🔐 Оригінальний текст:</h3>");
+  document.write("<p>" + text + "</p>");
+
+  // Функція для перемішування букв всередині слова
+  function shuffleMiddle(word) {
+    // Якщо слово коротше 4 символів, повертаємо без змін
+    if (word.length <= 3) {
+      return word;
+    }
+
+    // Отримуємо першу букву, середину та останню букву
+    let first = word[0];
+    let last = word[word.length - 1];
+    let middle = word.slice(1, word.length - 1);
+
+    // Перетворюємо середину в масив для перемішування
+    let middleArray = middle.split('');
+
+    // Перемішуємо середину
+    for (let i = middleArray.length - 1; i > 0; i--) {
+      let j = Math.floor(Math.random() * (i + 1));
+      // Міняємо місцями елементи
+      let temp = middleArray[i];
+      middleArray[i] = middleArray[j];
+      middleArray[j] = temp;
+    }
+
+    // Збираємо слово назад
+    return first + middleArray.join('') + last;
+  }
+
+  // Функція шифрування тексту
+  function encrypt(str) {
+    // Розбиваємо текст на слова
+    let words = str.split(' ');
+    let encryptedWords = [];
+
+    // Шифруємо кожне слово
+    for (let i = 0; i < words.length; i++) {
+      encryptedWords.push(shuffleMiddle(words[i]));
+    }
+
+    // Об'єднуємо слова назад
+    return encryptedWords.join(' ');
+  }
+
+  // Шифруємо текст
+  let encryptedText = encrypt(text);
+
+  document.write("<h3>🔐 Зашифрований текст:</h3>");
+  document.write("<p>" + encryptedText + "</p>");
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Група ПП-25 _ Ваше Прізвище Ім'я _ Завдання 5.1</title>
+</head>
+<body>
+<h1>Завдання 5.1 - Робота з рядками</h1>
+<script>
+    "use strict";
+    // Вихідний рядок
+    let str = "A,welcoming present,awaits you,by,the,end,of,the day, but,first,buy,our,chocolate bar!";
+
+    document.write("<h3>Оригінальний рядок: </h3>");
+    document.write("<p>" + str + "</p>");
+
+    // Вставляємо пробіл після кожної коми
+    let processedStr = "";
+    for (let i = 0; i < str.length; i++) {
+        processedStr += str[i];
+        if (str[i] === ',') {
+            processedStr += ' ';
+        }
+    }
+
+    document.write("<h3>Рядок після вставки пробілів: </h3>");
+    document.write("<p>" + processedStr + "</p>");
+
+    // Підраховуємо кількість букв 'A' та 'B'
+    let countA = 0;
+    let countB = 0;
+
+    for (let i = 0; i < str.length; i++) {
+        if (str[i] === 'A' || str[i] === 'a') {
+            countA++;
+        }
+        if (str[i] === 'B' || str[i] === 'b') {
+            countB++;
+        }
+    }
+
+    document.write("<h3>Підрахунок букв: </h3>");
+    document.write("<p>Кількість букв 'A': <strong>" + countA + "</strong></p>");
+    document.write("<p>Кількість букв 'B': <strong>" + countB + "</strong></p>");
+</script>
+</body>
+</html>

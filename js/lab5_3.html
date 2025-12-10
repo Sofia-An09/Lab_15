@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Група ПП-25 _ Ваше Прізвище Ім'я _ Завдання 5.3</title>
+</head>
+<body>
+<h1>Завдання 5.3 - Шифрування тексту</h1>
+<script>
+    "use strict";
+    // Вихідний текст
+    let text = "Тільки сьогодні! Знижки до 50%";
+
+    document.write("<h3>🔐 Оригінальний текст:</h3>");
+    document.write("<p>" + text + "</p>");
+
+    // Український алфавіт
+    let alphabetLower = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя";
+    let alphabetUpper = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ";
+
+    // Функція шифрування
+    function encrypt(str) {
+        let encrypted = "";
+
+        for (let i = 0; i < str.length; i++) {
+            let char = str[i];
+            let index;
+
+            // Перевіряємо чи це мала літера
+            index = alphabetLower.indexOf(char);
+            if (index !== -1) {
+                // Замінюємо на наступну літеру (з переходом я -> а)
+                let newIndex = (index + 1) % alphabetLower.length;
+                encrypted += alphabetLower[newIndex];
+                continue;
+            }
+
+            // Перевіряємо чи це велика літера
+            index = alphabetUpper.indexOf(char);
+            if (index !== -1) {
+                // Замінюємо на наступну літеру (з переходом Я -> А)
+                let newIndex = (index + 1) % alphabetUpper.length;
+                encrypted += alphabetUpper[newIndex];
+                continue;
+            }
+
+            // Якщо не літера - залишаємо без змін
+            encrypted += char;
+        }
+
+        return encrypted;
+    }
+
+    // Шифруємо текст
+    let encryptedText = encrypt(text);
+
+    document.write("<h3>🔐 Зашифрований текст:</h3>");
+    document.write("<p>" + encryptedText + "</p>");
+
+    // Демонстрація алфавіту
+    document.write("<h3>🔐 Таблиця шифрування:</h3>");
+    document.write("<p>Оригінал: " + alphabetLower + "</p>");
+    document.write("<p>Шифр:     " + encrypt(alphabetLower) + "</p>");
+</script>
+</body>
+</html>

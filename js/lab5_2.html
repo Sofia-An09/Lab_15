@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Група ПП-25 _ Ваше Прізвище Ім'я _ Завдання 5.2</title>
+</head>
+<body>
+<h1>Завдання 5.2 - Робота з рядками</h1>
+<script>
+    "use strict";
+    // Вихідний рядок
+    let str = "Buy our chocolate products in our online shop, ChocoFox!";
+
+    document.write("<h3>Оригінальний рядок:</h3>");
+    document.write("<p>" + str + "</p>");
+
+    // Розбиваємо рядок на слова
+    let words = str.split(' ');
+
+    document.write("<h3>Слова у рядку:</h3>");
+    document.write("<p>" + words.join(' | ') + "</p>");
+    document.write("<p>Всього слів: <strong>" + words.length + "</strong></p>");
+
+    // Підраховуємо кількість літер у третьому слові
+    if (words.length >= 3) {
+        let thirdWord = words[2]; // індекс 2 = третє слово
+        let letterCount = thirdWord.length;
+
+        document.write("<h3>Третє слово:</h3>");
+        document.write("<p>Слово: <strong>" + thirdWord + "</strong></p>");
+        document.write("<p>Кількість літер: <strong>" + letterCount + "</strong></p>");
+    } else {
+        document.write("<h3>Третє слово:</h3>");
+        document.write("<p>У рядку менше як три слова!</p>");
+    }
+
+    // Міняємо місцями перше та останнє слова
+    if (words.length >= 2) {
+        let firstWord = words[0];
+        let lastWord = words[words.length - 1];
+
+        // Створюємо новий масив зі заміненими словами
+        let newWords = [...words];
+        newWords[0] = lastWord;
+        newWords[newWords.length - 1] = firstWord;
+
+        let newStr = newWords.join(' ');
+
+        document.write("<h3>Рядок після заміни першого та останнього слів:</h3>");
+        document.write("<p>Перше слово було: <strong>" + firstWord + "</strong></p>");
+        document.write("<p>Останнє слово було: <strong>" + lastWord + "</strong></p>");
+        document.write("<p>Новий рядок: <strong>" + newStr + "</strong></p>");
+    } else {
+        document.write("<h3>Заміна слів:</h3>");
+        document.write("<p>У рядку недостатньо слів для заміни!</p>");
+    }
+</script>
+</body>
+</html>
